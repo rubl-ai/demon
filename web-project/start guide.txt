@@ -1,0 +1,23 @@
+
+
+**Репозиторий:** https://github.com/rubl-ai/already
+
+**Инструкция по запуску:**
+1. Клонировать: `git clone https://github.com/rubl-ai/demon.git`
+2. Бэкенд: `cd demon/backend && npm install && npm run dev`
+3. Фронтенд (в новом окне): `cd demon/frontend && npm install && npm start`
+
+**Реализовано:**
+- Бэкенд API на Node.js/Express с MongoDB или тестовый http://localhost:5000/api/users-test
+- JWT аутентификация (регистрация/логин)
+- CRUD для новостей
+- Ролевая система (user/admin)
+- React-фронтенд с взаимодействием с API
+
+**Тестовые пользователи:**
+- Администратор: admin@test.com / admin123
+- Пользователь: user@test.com / user123
+
+**Проверка работоспособности:**
+- Бэкенд: http://localhost:5000/ → {"message": "Server is running"}
+- Фронтенд: http://localhost:3000 → интерфейс приложения

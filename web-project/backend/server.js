@@ -1,3 +1,4 @@
+const User = require('./models/User');
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -12,8 +13,8 @@ app.use(express.json());
 
 // Подключение к MongoDB
 mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log('✅ MongoDB подключен успешно (наверное)'))
-  .catch(err => console.error('❌ MongoDB  недоступен error:', err));
+  .then(() => console.log(' MongoDB подключен успешно (наверное)'))
+  .catch(err => console.error(' MongoDB   error:', err));
 
 // Базовый роут
 app.get('/', (req, res) => {
@@ -27,5 +28,13 @@ app.use('/api/admin', require('./routes/admin'));
 
 // Запуск сервера
 app.listen(PORT, () => {
-  console.log(`🚀 Сервер запущен на http://localhost:${PORT}`);
+  console.log(` Сервер запущен на http://localhost:${PORT}`);
+});
+app.get('/api/users-test', async (req, res) => {
+  try {
+    const users = await User.find().select('-password');
+    res.json(users);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
 });
